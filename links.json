@@ -1,0 +1,236 @@
+{
+ "tabs": [
+  {
+   "id": "home",
+   "title": "Home",
+   "columns": [
+    [
+     {
+      "id": "daily",
+      "title": "Daily",
+      "links": [
+       { "name": "Mail", "url": "https://mail.google.com", "icon": "google.svg" },
+       { "name": "Drive", "url": "https://drive.google.com", "icon": "google-drive.svg" },
+       { "name": "YouTube", "url": "https://www.youtube.com", "icon": "youtube.svg" },
+       { "name": "Photos", "url": "https://photos.example.com", "icon": "immich.svg", "ts": "100.64.0.10:2283", "info": "Immich, backs up every phone in the house." },
+       { "name": "Documents", "url": "https://docs.example.com", "icon": "paperless-ngx.svg", "ts": "100.64.0.10:8000" },
+       { "name": "Passwords", "url": "https://vault.example.com", "icon": "vaultwarden.svg", "ts": "100.64.0.10:8222" },
+       { "name": "Notifications", "url": "https://ntfy.sh", "icon": "ntfy.svg" }
+      ]
+     },
+     {
+      "id": "bookmarks",
+      "title": "Read later",
+      "widget": "karakeep",
+      "url": "https://bookmarks.example.com",
+      "links": []
+     }
+    ],
+    [
+     {
+      "id": "news",
+      "title": "News",
+      "links": [
+       { "name": "The Guardian", "url": "https://www.theguardian.com", "icon": "theguardian.png" },
+       { "name": "Tweakers", "url": "https://tweakers.net", "icon": "tweakers.png" },
+       { "name": "Hacker News", "url": "https://news.ycombinator.com" }
+      ]
+     },
+     {
+      "id": "weather",
+      "title": "Weather",
+      "links": [
+       { "name": "Buienradar", "url": "https://www.buienradar.nl", "icon": "buienradar.png" },
+       { "name": "Windy", "url": "https://www.windy.com", "icon": "windy.png" }
+      ]
+     },
+     {
+      "id": "shopping",
+      "title": "Shopping",
+      "links": [
+       { "name": "Coolblue", "url": "https://www.coolblue.be", "icon": "coolblue.png" },
+       { "name": "bol.com", "url": "https://www.bol.com", "icon": "bol.png" },
+       { "name": "Amazon", "url": "https://www.amazon.com", "icon": "amazon.svg" }
+      ]
+     }
+    ],
+    [
+     {
+      "id": "ai",
+      "title": "AI",
+      "links": [
+       { "name": "Claude", "url": "https://claude.ai", "icon": "claude.svg" },
+       { "name": "ChatGPT", "url": "https://chatgpt.com", "icon": "openai.svg" }
+      ]
+     },
+     {
+      "id": "smart-home",
+      "title": "Smart home",
+      "links": [
+       { "name": "Home", "url": "https://ha.example.com", "icon": "home-assistant.svg", "ts": "100.64.0.20:8123", "info": "Home Assistant on the Raspberry Pi in the hallway." },
+       { "name": "Holiday home", "url": "https://ha-cottage.example.com", "icon": "home-assistant.svg" }
+      ]
+     },
+     {
+      "id": "code",
+      "title": "Code",
+      "links": [
+       { "name": "GitHub", "url": "https://github.com", "icon": "github.svg" },
+       { "name": "Gitea", "url": "https://git.example.com", "icon": "gitea.svg", "ts": "100.64.0.10:3000" }
+      ]
+     },
+     {
+      "id": "archive",
+      "title": "Rarely used",
+      "fold": true,
+      "links": [
+       { "name": "Old blog", "url": "https://blog.example.com" },
+       { "name": "Router (old)", "url": "http://192.168.1.1" }
+      ]
+     }
+    ],
+    [
+     {
+      "id": "photo",
+      "title": "Photo",
+      "links": [
+       { "name": "Random photo", "url": "https://photos.example.com", "knop": "fotos" }
+      ]
+     },
+     {
+      "id": "agenda",
+      "title": "Agenda",
+      "widget": "agenda",
+      "links": []
+     }
+    ]
+   ]
+  },
+  {
+   "id": "media",
+   "title": "Media",
+   "columns": [
+    [
+     {
+      "id": "watch",
+      "title": "Watch",
+      "links": [
+       { "name": "Jellyfin", "url": "https://jellyfin.example.com", "icon": "jellyfin.svg", "ts": "100.64.0.10:8096" },
+       { "name": "Plex", "url": "https://app.plex.tv", "icon": "plex.svg" },
+       { "name": "Seerr", "url": "https://requests.example.com", "icon": "seerr.svg", "ts": "100.64.0.10:5055", "info": "Ask for a film or series; the rest happens by itself." },
+       { "name": "Sonarr", "url": "https://sonarr.example.com", "icon": "sonarr.svg", "ts": "100.64.0.10:8989" },
+       { "name": "Radarr", "url": "https://radarr.example.com", "icon": "radarr.svg", "ts": "100.64.0.10:7878" },
+       { "name": "Bazarr", "url": "https://bazarr.example.com", "icon": "bazarr.svg", "ts": "100.64.0.10:6767" }
+      ]
+     }
+    ],
+    [
+     {
+      "id": "download",
+      "title": "Download",
+      "links": [
+       { "name": "SABnzbd", "url": "https://sabnzbd.example.com", "icon": "sabnzbd.svg", "ts": "100.64.0.10:8080" },
+       { "name": "Transmission", "url": "https://transmission.example.com", "icon": "transmission.svg", "ts": "100.64.0.10:9091" },
+       { "name": "Soulseek", "url": "https://slskd.example.com", "icon": "slskd.svg", "ts": "100.64.0.10:5030" },
+       { "name": "Prowlarr", "url": "https://prowlarr.example.com", "icon": "prowlarr.svg", "ts": "100.64.0.10:9696" }
+      ]
+     }
+    ],
+    [
+     {
+      "id": "music",
+      "title": "Music",
+      "links": [
+       { "name": "Navidrome", "url": "https://music.example.com", "icon": "navidrome.svg", "ts": "100.64.0.10:4533" },
+       { "name": "Picard", "url": "https://picard.example.com", "icon": "picard.svg", "ts": "100.64.0.10:5800" },
+       { "name": "ListenBrainz", "url": "https://listenbrainz.org", "icon": "listenbrainz.svg" }
+      ]
+     },
+     {
+      "id": "books",
+      "title": "Books",
+      "links": [
+       { "name": "Calibre", "url": "https://books.example.com", "icon": "calibre-web.svg", "ts": "100.64.0.10:8083" },
+       { "name": "Audiobookshelf", "url": "https://audiobooks.example.com", "icon": "audiobookshelf.svg", "ts": "100.64.0.10:13378" },
+       { "name": "Goodreads", "url": "https://www.goodreads.com", "icon": "goodreads.svg" }
+      ]
+     }
+    ],
+    [
+     {
+      "id": "sab-card",
+      "title": "SABnzbd",
+      "widget": "sabnzbd",
+      "url": "https://sabnzbd.example.com",
+      "links": []
+     }
+    ]
+   ]
+  },
+  {
+   "id": "lab",
+   "title": "Homelab",
+   "status": { "kuma": "home", "hc": "backups" },
+   "columns": [
+    [
+     {
+      "id": "nas",
+      "title": "NAS",
+      "links": [
+       { "name": "Unraid", "url": "https://nas.example.com", "icon": "unraid.svg", "ts": "100.64.0.10" },
+       { "name": "Files", "url": "https://files.example.com", "icon": "filebrowser.svg", "ts": "100.64.0.10:8085" },
+       { "name": "Uptime Kuma", "url": "https://status.example.com", "icon": "uptime-kuma.svg", "ts": "100.64.0.10:3001" },
+       { "name": "Healthchecks", "url": "https://healthchecks.io", "icon": "healthchecks.svg" }
+      ]
+     },
+     {
+      "id": "load",
+      "title": "Load",
+      "widget": "beszel",
+      "url": "https://beszel.example.com",
+      "links": []
+     }
+    ],
+    [
+     {
+      "id": "network",
+      "title": "Network",
+      "links": [
+       { "name": "UniFi", "url": "https://unifi.ui.com", "icon": "unifi.svg" },
+       { "name": "Tailscale", "url": "https://login.tailscale.com/admin/machines", "icon": "tailscale.svg" },
+       { "name": "NextDNS", "url": "https://my.nextdns.io", "icon": "nextdns.svg" },
+       { "name": "Cloudflare", "url": "https://dash.cloudflare.com", "icon": "cloudflare.svg" },
+       { "name": "Login", "url": "https://id.example.com", "icon": "pocket-id.svg", "ts": "100.64.0.10:1411", "info": "Pocket ID: one passkey for every service." }
+      ]
+     },
+     {
+      "id": "vlans",
+      "title": "VLANs",
+      "links": [
+       { "name": "Home", "text": "192.168.1.0/24", "tag": "1" },
+       { "name": "IoT", "text": "192.168.20.0/24", "tag": "20" },
+       { "name": "Guests", "text": "192.168.30.0/24", "tag": "30" }
+      ]
+     }
+    ],
+    [
+     {
+      "id": "tailnet",
+      "title": "Tailscale",
+      "widget": "tailscale",
+      "url": "https://login.tailscale.com/admin/machines",
+      "links": []
+     }
+    ],
+    [
+     {
+      "id": "status",
+      "title": "Status",
+      "widget": "status",
+      "links": []
+     }
+    ]
+   ]
+  }
+ ]
+}

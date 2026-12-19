@@ -1,0 +1,15 @@
+# launchpad-api: docker compose up -d --build (in this folder). Settings and keys in .env (see .env.example).
+# The helper listens on 127.0.0.1:8099 on the host; your web server sends /api/* to it (see the README).
+services:
+  launchpad-api:
+    build: .
+    image: launchpad-api:local
+    container_name: launchpad-api
+    restart: unless-stopped
+    network_mode: host          # reach your services on the LAN or tailnet like any program on the host
+    env_file: .env
+    environment:
+      SITE_DIR: /site
+    volumes:
+      - ..:/site                # the folder with index.html and links.json: saving writes links.json here
+    mem_limit: 96m

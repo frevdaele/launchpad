@@ -59,34 +59,13 @@ a {
 main {
   max-width: 1440px;
   margin: 0 auto;
-  padding: max(40px, env(safe-area-inset-top)) 56px calc(40px + env(safe-area-inset-bottom));
+  padding: 24px 56px calc(40px + env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   gap: 28px;
 }
 
 /* Header */
-
-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 32px;
-}
-
-.date {
-  font-size: 13px;
-  color: var(--muted);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-h1 {
-  margin: 4px 0 0;
-  font-size: 30px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-}
 
 .search {
   position: relative;
@@ -145,46 +124,7 @@ h1 {
   color: var(--muted);
 }
 
-/* Favourites */
-
-.favs {
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.favs a {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 16px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  transition: background-color 0.12s ease, border-color 0.12s ease;
-}
-
-.favs a:hover {
-  background: #212735;
-  border-color: rgba(228, 133, 0, 0.5);
-}
-
-.favs img {
-  width: 36px;
-  height: 36px;
-  border-radius: 8px;
-  object-fit: contain;
-}
-
-.favs span {
-  font-size: 15px;
-  font-weight: 500;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* Sections */
+/* Groups */
 
 .grid {
   display: grid;
@@ -317,10 +257,6 @@ ul {
   color: var(--muted);
 }
 
-.searching .favs {
-  display: none;
-}
-
 /* Medium: 2 columns */
 
 @media (max-width: 1100px) {
@@ -329,36 +265,38 @@ ul {
     padding-right: 24px;
   }
 
-  .favs {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
   .grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* Mobile: tabs + tiles */
+/* Tablet: the groups flow over two columns of equal length. With the grid above, the four columns
+   ended up as 2 x 2 and every row was as tall as its longest column, leaving gaps under the short ones.
+   Not in edit mode (dragging needs the real columns). */
+
+@media (min-width: 641px) and (max-width: 1100px) {
+  body:not(.editing) .grid {
+    display: block;
+    columns: 2;
+    column-gap: 20px;
+  }
+
+  body:not(.editing) .grid .col {
+    display: contents;
+  }
+
+  body:not(.editing) .grid section {
+    break-inside: avoid;
+    margin-bottom: 20px;
+  }
+}
+
+/* Phone: tabs + tiles */
 
 @media (max-width: 640px) {
   main {
     padding: max(20px, env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
     gap: 20px;
-  }
-
-  header {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 20px;
-  }
-
-  .date {
-    font-size: 12px;
-  }
-
-  h1 {
-    margin-top: 2px;
-    font-size: 24px;
   }
 
   .search {
@@ -375,21 +313,6 @@ ul {
 
   .search kbd {
     display: none;
-  }
-
-  .favs {
-    gap: 10px;
-  }
-
-  .favs a {
-    align-items: center;
-    gap: 6px;
-    padding: 10px 4px;
-  }
-
-  .favs span {
-    max-width: 100%;
-    font-size: 12px;
   }
 
   .tabs {
@@ -506,7 +429,7 @@ ul {
   }
 }
 
-/* Collapsible group: closed by default on desktop */
+/* Collapsible group ("fold": true): closed by default on desktop */
 .fold-btn {
   all: unset;
   cursor: pointer;
@@ -532,48 +455,416 @@ ul {
   }
 }
 
-/* Favourites on desktop: icon next to the name instead of above it, so the bar is half as tall */
-
-@media (min-width: 641px) {
-  .favs a {
-    flex-direction: row;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 12px;
-  }
-
-  .favs img {
-    width: 28px;
-    height: 28px;
-    flex: none;
-  }
-
-  .favs span {
-    font-size: 14px;
-  }
+/* Tabs: app.js puts .on on the grid of the chosen tab; while searching everything is visible,
+   so search works across all tabs. */
+body:not(.searching) .grid:not(.on) {
+  display: none;
 }
 
-/* Sort mode (button bottom right, drag links) */
-#sortbtn, #sortreset {
-  position: fixed;
-  bottom: max(14px, env(safe-area-inset-bottom));
-  z-index: 5;
-  display: grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  color: var(--muted);
+.views {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  margin-left: auto;
   background: var(--card);
-  border: 1px solid var(--line-strong);
-  border-radius: 50%;
-  cursor: pointer;
-  opacity: 0.45;
+  border: 1px solid var(--line);
+  border-radius: 12px;
 }
-#sortbtn { right: 14px; }
-#sortreset { right: 54px; }
-#sortbtn:hover, #sortreset:hover, .sorting #sortbtn { opacity: 1; color: var(--text); }
-.sorting #sortbtn { background: var(--accent); color: #13171f; border-color: var(--accent); }
-.sorting .grid li { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
-.sorting .grid li a { outline: 1px dashed var(--line-strong); }
-.grid li.dragging { opacity: 0.45; pointer-events: none; }
+
+.views button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.views button:hover {
+  color: var(--text);
+}
+
+.views button small {
+  font-family: var(--mono);
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.views button[aria-selected="true"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.searching .views button[aria-selected="true"] {
+  background: none;
+  color: var(--muted);
+}
+
+.tabs button[hidden] {
+  display: none !important;
+}
+
+/* Lines without a link (VLANs): same size as a link, without hover */
+.grid li.info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+  padding: 6px 12px 6px 40px;
+}
+
+.grid .pub.vlan {
+  background: rgba(237, 237, 233, 0.08);
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .views {
+    margin-left: 0;
+  }
+
+  .views button {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .grid li.info {
+    display: grid;
+    align-content: center;
+    row-gap: 2px;
+    min-height: 52px;
+    padding: 8px 12px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+  }
+
+  .grid li.info .name {
+    font-size: 13px;
+  }
+}
+
+/* Status dots (only tabs with "status" in links.json) */
+
+.dot { display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.dot.up { background: #3fb67b; }
+.dot.down { background: #e5484d; box-shadow: 0 0 0 3px rgba(229, 72, 77, 0.25); }
+.dot.warn { background: #e4b200; }
+/* Row: icon, name, on the right the labels and the status dot; room for the i button */
+.grid a { padding-right: 34px; }
+.grid small.tags { display: inline-flex; align-items: center; gap: 6px; flex: none; }
+.grid small.tags .pub { margin-right: 0; }
+.grid small.tags .dot { width: 7px; height: 7px; }
+.grid li { position: relative; }
+.grid a { position: relative; }
+
+/* i button and popup */
+.ibtn {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20px;
+  height: 20px;
+  border: 1px solid rgba(237, 237, 233, 0.18);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--muted);
+  font: italic 600 11px/1 Georgia, serif;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.grid li:hover .ibtn, .ibtn:focus-visible { opacity: 1; }
+.ibtn:hover { color: var(--accent); border-color: var(--accent); }
+@media (hover: none) { .ibtn { opacity: 0.8; } }
+.pop {
+  position: absolute;
+  z-index: 50;
+  padding: 12px 14px;
+  background: #222837;
+  border: 1px solid rgba(237, 237, 233, 0.14);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  font-size: 13px;
+}
+.pop[hidden] { display: none; }
+.pop strong { display: block; margin-bottom: 6px; font-size: 14px; }
+.pop .row { display: flex; gap: 10px; padding: 3px 0; overflow-wrap: anywhere; }
+.pop .row.note { color: var(--muted); padding-bottom: 6px; }
+.pop .k { flex: none; width: 64px; color: var(--muted); font-size: 12px; }
+.pop a { color: var(--accent); font-family: var(--mono); font-size: 12px; text-decoration: none; }
+.pop a:hover { color: var(--accent-hover); }
+
+/* Edit mode */
+.edit-btn, .editbar button {
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.edit-btn:hover, .editbar button:hover { color: var(--text); }
+.edit-btn[hidden] { display: none; }
+.editbar {
+  position: sticky;
+  top: 8px;
+  z-index: 40;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  padding: 8px 10px 8px 14px;
+  background: #2a2215;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+  font-size: 13px;
+}
+.editbar[hidden] { display: none; }
+.editbar span { flex: 1; min-width: 200px; color: var(--muted); }
+.editbar .primary { background: var(--accent); border-color: var(--accent); color: #111; font-weight: 600; }
+.etools { display: none; }
+.editing .etools { display: inline-flex; gap: 2px; margin-left: auto; padding-left: 8px; }
+.editing .etools button {
+  width: 22px; height: 22px; padding: 0;
+  border: 0; border-radius: 6px;
+  background: rgba(237, 237, 233, 0.08);
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+}
+.editing .etools button:hover { background: var(--accent-soft); color: var(--accent); }
+.editing .grid li { display: flex; align-items: center; gap: 4px; padding-right: 4px; }
+.editing .grid li > a { flex: 1; min-width: 0; }
+.editing .ibtn, .editing .grid .dot { display: none; }
+.editing [draggable="true"] { cursor: grab; }
+.editing section { outline: 1px dashed rgba(237, 237, 233, 0.12); }
+.editing .col { min-height: 240px; align-self: stretch; }
+
+.editing .fold ul { display: block !important; }
+
+.dragging { opacity: 0.35; }
+/* Editing is for a computer (dragging with a mouse) */
+@media (max-width: 640px) { .edit-btn { display: none; } }
+
+/* Thin bar at the top, full width, stays put while scrolling. */
+.topbar {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 45;
+  padding-top: env(safe-area-inset-top);
+  background: rgba(19, 23, 31, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-in {
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 16px;
+  max-width: 1440px;
+  height: 52px;
+  margin: 0 auto;
+  padding: 0 56px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-weight: 700;
+  font-size: 15px;
+  text-decoration: none;
+  margin-right: 8px;
+}
+.topbar .views { margin-left: 0; padding: 0; background: none; border: 0; gap: 2px; }
+.topbar .views button { height: 34px; padding: 0 12px; border-radius: 8px; }
+.topbar .views button:hover { background: rgba(237, 237, 233, 0.06); }
+.topbar .search { width: 300px; margin-left: auto; }
+.topbar .search input { height: 34px; font-size: 14px; border-radius: 9px; padding: 0 44px 0 36px; }
+.topbar .search svg { left: 12px; top: 9px; width: 16px; height: 16px; }
+.topbar .search kbd { top: 6px; right: 8px; padding: 0 6px; font-size: 11px; }
+.topbar .edit-btn { height: 34px; padding: 0 12px; border-radius: 9px; font-size: 13px; }
+.editbar { top: 60px; }
+@media (max-width: 640px) {
+  .topbar-in { flex-wrap: wrap; height: auto; padding: 8px 16px; gap: 8px; }
+  .brand { display: none; }
+  .topbar .views { flex: 1 1 100%; }
+  .topbar .search { flex: 1 1 100%; width: auto; margin-left: 0; }
+  main { padding-top: 16px; }
+}
+
+/* Cards ("widget" in links.json) */
+section.widget h2 a.title { color: inherit; text-decoration: none; }
+section.widget h2 a.title:hover { color: var(--accent); }
+.w-body { display: flex; flex-direction: column; gap: 10px; padding: 4px 12px 12px; }
+
+.w-rows{ display: flex; flex-direction: column; gap: 4px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 13px; }
+.w-row { display: flex; align-items: baseline; gap: 10px; }
+.w-row .k { flex: none; width: 76px; color: var(--muted); }
+.w-row .v { margin-left: auto; font-family: var(--mono); font-size: 12px; }
+.w-row .n { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.w-row .p { width: 64px; text-align: right; font-family: var(--mono); font-size: 12px; }
+.w-row .pos { color: #3fb67b; }
+.w-row .neg { color: #e5484d; }
+@media (max-width: 640px) { section.widget h2 { display: flex; } }
+section.widget .count { display: none; }
+/* The card title is a link: don't take over the styling of a link row (.grid a) */
+.grid section.widget h2 a.title { display: inline; min-height: 0; padding: 0; border-radius: 0; background: none; }
+.grid section.widget h2 a.title:hover { background: none; }
+/* No counters: not on the tabs, not on the cards, not on the group buttons on a phone */
+.views button small, h2 .count, .tabs button small { display: none !important; }
+
+/* i button always visible but dimmed; popup on hover */
+.ibtn { opacity: 0.35 !important; }
+.ibtn:hover, .ibtn:focus-visible, .grid li:hover .ibtn:hover { opacity: 1 !important; }
+
+/* Cards: icon next to the title, the whole card is clickable */
+section.widget { cursor: pointer; }
+.editing section.widget { cursor: grab; }
+section.widget h2 .title { display: inline-flex !important; align-items: center; gap: 8px; }
+section.widget h2 .title img { width: 16px; height: 16px; border-radius: 3px; }
+section.widget:hover h2 a.title { color: var(--accent); }
+.w-row .p { margin-left: auto; }
+.w-row .n + .p { margin-left: 0; }
+
+/* SABnzbd card: active downloads with a progress bar */
+.w-sub { margin: 0; color: var(--muted); font-size: 13px; }
+.w-dl { display: flex; flex-direction: column; gap: 10px; }
+.dl-top { display: flex; gap: 10px; align-items: baseline; font-size: 13px; }
+.dl-top .n { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dl-top .p { flex: none; font-family: var(--mono); font-size: 12px; color: var(--muted); }
+.dl-bar { height: 4px; margin-top: 4px; border-radius: 2px; background: rgba(237, 237, 233, 0.08); overflow: hidden; }
+.dl-bar span { display: block; height: 100%; background: var(--accent); }
+
+/* Karakeep card: newest bookmarks */
+.w-kk { display: flex; flex-direction: column; gap: 2px; margin: 0 -6px; }
+.grid section.widget a.kk { display: flex; flex-direction: column; gap: 1px; min-height: 0; padding: 5px 6px; border-radius: 6px; }
+.grid section.widget a.kk:hover { background: var(--card-hover); }
+a.kk .n { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+a.kk .h { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.grid section.widget a.kk { align-items: stretch; text-align: left; min-width: 0; padding-right: 6px; }
+.w-kk { min-width: 0; }
+a.kk .n, a.kk .h { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Status card */
+
+.st-body { gap: 12px; }
+.st-blok { display: flex; flex-direction: column; gap: 3px; }
+.st-kop { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); padding-bottom: 3px; }
+.st-n { font-family: var(--mono); }
+.st-r { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.st-r .dot { width: 7px; height: 7px; }
+.st-r .n { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.st-tijd { font-size: 11px; }
+/* Status in short: header with a dot, only what is not green below it */
+.st-kop { align-items: center; gap: 8px; font-size: 13px; color: var(--text); padding-bottom: 0; }
+.st-kop .dot { width: 7px; height: 7px; }
+.st-kop .st-n { margin-left: auto; color: var(--muted); font-size: 12px; }
+.st-r { padding-left: 15px; color: var(--muted); }
+
+/* Tailscale card */
+.w-rows.w-flat { border-top: 0; padding-top: 0; }
+.w-flat .v { font-family: inherit; font-size: 13px; }
+.w-body .st-r .st-n { margin-left: auto; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.st-sub { margin-top: 6px; font-size: 12px; }
+.w-body .st-r .st-n.ag-t { margin-left: 0; min-width: 34px; }
+body:not(.editing) section.leeg { display: none; }
+
+/* iPhone: no group buttons; all groups of the tab below each other, with their title */
+@media (max-width: 640px) {
+  .tabs { display: none !important; }
+  section, section.active { display: block; }
+  section.leeg, section[hidden] { display: none; }
+  h2 { display: flex; padding: 14px 2px 8px; color: var(--muted); }
+}
+
+/* Agenda: subtle accent border so it stands out on a day with appointments */
+section.w-agenda { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); background: color-mix(in srgb, var(--accent) 6%, var(--card)); }
+section.w-agenda h2 .title { color: var(--accent); }
+
+/* iOS: cards that change height after loading (Agenda, Status, SABnzbd) must not shift the
+   scroll position; that made it impossible to scroll all the way up. */
+html { overflow-anchor: none; }
+body { min-height: 100vh; min-height: 100svh; }
+
+/* iOS: with a sticky bar, part of the page (e.g. the title of the first card) sometimes stayed stuck
+   under the bar and you couldn't scroll further up. On a phone the bar scrolls away with the page;
+   tap the clock at the top in iOS to jump back up. */
+@media (max-width: 640px) {
+  .topbar { position: relative; backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--bg); }
+}
+
+/* Phone: search box behind a magnifying glass next to the tabs */
+.zoek-btn { display: none; }
+@media (max-width: 640px) {
+  .topbar .views { flex: 1 1 0; min-width: 0; }
+  .zoek-btn { display: grid; place-items: center; flex: none; order: 2; width: 38px; height: 34px; padding: 0; border: 0; border-radius: 9px; background: none; color: var(--muted); cursor: pointer; }
+  .zoek-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .topbar .search { display: none; order: 3; }
+  body.zoek-open .topbar .search { display: block; }
+  body.zoek-open .zoek-btn { color: var(--accent); }
+}
+
+/* Load card (Beszel) */
+.bz-sys { display: flex; flex-direction: column; gap: 4px; }
+.bz-m { display: grid; grid-template-columns: 46px 1fr 34px; align-items: center; gap: 8px; font-size: 11px; color: var(--muted); }
+.bz-v { font-family: var(--mono); text-align: right; }
+.bz-bar { height: 5px; border-radius: 3px; background: rgba(127, 127, 127, 0.18); overflow: hidden; }
+.bz-bar i { display: block; height: 100%; background: var(--accent, #f59e0b); border-radius: 3px; }
+.bz-bar i.hoog { background: #e5484d; }
+
+/* Photo frame ("knop": "fotos"): one photo across the full width, in its own proportions, with a white
+   border and no card or title behind it (except in edit mode) */
+.grid li.fotorij { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 6px 0; }
+.fotorij .fotos { flex-basis: 100%; }
+.fotorij .fotos a { display: block; padding: 4px; background: #fff; border-radius: 4px; box-shadow: 0 2px 10px rgb(0 0 0 / .35); }
+body:not(.editing) section:has(li.fotorij) { background: none; border: none; }
+body:not(.editing) section:has(li.fotorij) h2 { display: none; }
+.fotorij .fotos img { width: 100%; height: auto; display: block; }
+.fotorij .fotos .stand { color: var(--muted, #9a9a94); }
+/* Enlarged on hover: in the middle of the screen, not clickable; not on touch screens */
+.foto-groot { position: fixed; inset: 0; margin: auto; max-width: 90vw; max-height: 90vh; z-index: 1000;
+  padding: 4px; background: #fff; border-radius: 4px; box-shadow: 0 10px 40px rgb(0 0 0 / .6); pointer-events: none; }
+@media (hover: none) { .foto-groot { display: none; } }
+
+/* ---- Tabs and animations ----
+   Active tab: a line in the accent colour below it instead of a filled block. Groups slide up softly one by one
+   when you switch tabs; tiles lift a pixel and the icon tilts slightly on hover.
+   Who turns on "reduce motion" in the system gets no animations. */
+.topbar .views button { border-radius: 0; border-bottom: 2px solid transparent; transition: color .2s, border-color .25s; }
+.topbar .views button[aria-selected="true"] { background: none; color: var(--text); border-bottom-color: var(--accent); }
+.grid.on section { animation: opkomen .45s ease both; }
+.grid.on .col:nth-child(2) section { animation-delay: 60ms; }
+.grid.on .col:nth-child(3) section { animation-delay: 120ms; }
+.grid.on .col:nth-child(4) section { animation-delay: 180ms; }
+@keyframes opkomen { from { opacity: 0; transform: translateY(8px); } }
+.grid a { transition: background .2s, color .2s, transform .2s; }
+.grid a:hover { transform: translateY(-1px); }
+.grid a img { transition: transform .25s; }
+.grid a:hover img { transform: rotate(-8deg) scale(1.08); }
+@media (prefers-reduced-motion: reduce) {
+  .grid.on section { animation: none; }
+  .grid a, .grid a img { transition: none; }
+}
+
+/* Photo frame: no tilting or shifting on hover, and dim the background while the big photo is shown
+   (a 100vmax shadow around the photo covers the whole screen, without an extra element). */
+.grid .fotorij a:hover, .grid .fotorij a:hover img { transform: none; }
+.foto-groot { box-shadow: 0 0 0 100vmax rgb(0 0 0 / .65); }
